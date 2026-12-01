@@ -21,12 +21,24 @@ Policies (how much information each signal uses):
   anchored           keeps the fixed-time plan and adjusts it only for empty
                      greens, full exits and queues about to spill back
                      (anchored_controller.py)
+  anchored-plan      the same controller left on the fixed-time plan all
+                     evening: Webster on the same network file the anchored
+                     controller uses (its fair fixed-time reference)
+  group              signals A-D run as one group (shared 120 s period,
+                     offsets, per-cycle splits, storage gate); the rest
+                     use the anchored rules (group_controller.py)
+  group60            the same, with every A-D signal on a 60 s cycle
+  ml-local           Iftat's learned keep-or-advance controller, own
+                     intersection only (frozen model, his code unchanged,
+                     controls from 3:45 PM as in his ml_episode.py)
+  ml-neighborhood    the same with nearby-block inputs
 
 Usage: python compare_controllers.py --policy coordinated --seed 42 --json out.json
 """
 from pathlib import Path
 import argparse
 import json
+import os
 import sys
 import time
 import xml.etree.ElementTree as ET
@@ -39,7 +51,7 @@ from sumo_runtime import configure  # noqa: E402
 REAL_053167 = [834, 810, 910, 837]
 RAMP_EXIT = "993553211"
 START, ACTIVATE, DEMAND_END, END = 56700, 57600, 64800, 66600
-POLICIES = ["webster", "fixed", "local", "coordinated", "int-fixed", "int-local", "int-coordinated", "max_pressure", "mpc", "anchored"]
+POLICIES = ["webster", "fixed", "local", "coordinated", "int-fixed", "int-local", "int-coordinated", "max_pressure", "mpc", "anchored", "anchored-plan", "group", "group60", "ml-local", "ml-neighborhood"]
 
 
 def clock(t):
@@ -60,8 +72,20 @@ def bake_signals(net, add, out):
     Path(out).write_text(re.sub(r'<tlLogic id="([^"]+)".*?</tlLogic>', swap, text, flags=re.S), encoding="utf-8")
 
 
+# Folder with Iftat's simulation code (neighborhood_ml.py and neighborhood-ml/models).
+# Default: simulation/ once his branch is merged; ML_CODE=... to point at another checkout.
+ML_CODE = Path(os.environ.get("ML_CODE", HERE / "ml" if (HERE / "ml").exists() else SIM))
+
+
 def make_controller(traci, policy, network):
     import os
+    if policy.startswith("ml-"):
+        # His modules first on the path, so his own adaptive_controller /
+        # intelligent_coordinator are the ones his controller imports.
+        sys.path.insert(0, str(ML_CODE))
+        from neighborhood_ml import NeighborhoodController
+        model = ML_CODE / "neighborhood-ml" / "models" / (policy[3:] + ".json")
+        return NeighborhoodController(traci, network, "ml", model=str(model))
     from adaptive_controller import AdaptiveController, Settings as BaseSettings
 
     def Settings():
@@ -81,7 +105,15 @@ def make_controller(traci, policy, network):
         controller = NetworkMPC(traci, network, mode="mpc", settings=Settings())
         controller.mode = "fixed"
         return controller
-    if policy == "anchored":
+    if policy in ("group", "group60"):
+        import group_controller
+        if policy == "group60":
+            group_controller.GROUP_PERIOD = 60.0
+        # tuning hooks, e.g. GROUP_TUNING='{"GROUP_PERIOD": 134, "LOOP_FULL": 0.5}'
+        for name, value in json.loads(os.environ.get("GROUP_TUNING", "{}")).items():
+            setattr(group_controller, name, value)
+        return group_controller.GroupController(traci, network, "fixed", Settings())
+    if policy in ("anchored", "anchored-plan"):
         from anchored_controller import AnchoredController
         return AnchoredController(traci, network, "fixed", Settings())
     from intelligent_coordinator import IntelligentCoordinator
@@ -120,10 +152,17 @@ def main():
         cmd += ["--collision-output", a.collision_output]
     traci.start(cmd)
     controller = make_controller(traci, a.policy, network)
-    policy_mode = {"int-fixed": "fixed", "int-local": "local", "int-coordinated": "coordinated"}.get(a.policy, a.policy)
+    policy_mode = {"int-fixed": "fixed", "int-local": "local", "int-coordinated": "coordinated", "anchored-plan": "fixed", "group60": "group", "ml-local": "ml", "ml-neighborhood": "ml"}.get(a.policy, a.policy)
     traci.simulation.subscribe((tc.VAR_TIME, tc.VAR_DEPARTED_VEHICLES_IDS, tc.VAR_ARRIVED_VEHICLES_IDS,
                                 tc.VAR_COLLIDING_VEHICLES_NUMBER, tc.VAR_TELEPORT_STARTING_VEHICLES_NUMBER))
     seen, bins, stuck = set(), {}, []
+    # Where queues build (cars stopped), once a minute: short links between A-D,
+    # the off-ramp, and 28th Ave (where seed 11 jammed)
+    edges = set(traci.edge.getIDList())
+    watch = {"short_links_A_D": [e for e in ("683926426", "-497263586#1", "497263586#1", "-159230480#0", "907614060") if e in edges],
+             "off_ramp": [e for e in ("5706905", "959678463", "993553211", "683926428#0") if e in edges],
+             "28th_ave": [e for e in edges if e.startswith(("954569523", "905190094", "905190092", "-954569523", "-905190094", "-905190092"))]}
+    trace, hotspots = [], []
     arrived = collisions = teleports = step = 0
     waiting_at_6, vehicle_seconds, control_seconds = None, 0.0, 0.0
     first_collision = None
@@ -144,7 +183,12 @@ def main():
             if now >= ACTIVATE and controller.mode != policy_mode:
                 controller.mode = policy_mode
             started = time.perf_counter()
-            controller.step(now)
+            if a.policy.startswith("ml-"):
+                observations = {v: (row[tc.VAR_LANE_ID], row[tc.VAR_LANEPOSITION], row[tc.VAR_SPEED], row.get(tc.VAR_LENGTH, 5))
+                                for v, row in traci.vehicle.getAllSubscriptionResults().items() if tc.VAR_LANE_ID in row}
+                controller.step(now, observations)
+            else:
+                controller.step(now)
             control_seconds += time.perf_counter() - started
         if step % 5 == 0:
             for v in traci.edge.getLastStepVehicleIDs(RAMP_EXIT):
@@ -156,6 +200,12 @@ def main():
             if now >= ACTIVATE:
                 # vehicle-seconds in the system, including cars waiting to enter the map
                 vehicle_seconds += (traci.vehicle.getIDCount() + len(traci.simulation.getPendingVehicles())) * 1.0
+        if step % 300 == 0 and now >= ACTIVATE:
+            trace.append([clock(now)] + [sum(traci.edge.getLastStepHaltingNumber(e) for e in watch[k]) for k in watch])
+        if step % 4500 == 0 and now >= ACTIVATE:
+            # where the longest queues are, every 15 minutes (to see where a lock starts)
+            halts = sorted(((traci.edge.getLastStepHaltingNumber(e), e) for e in edges if not e.startswith(":")), reverse=True)[:8]
+            hotspots.append([clock(now), [[e, n] for n, e in halts if n]])
         if step % 4500 == 0:
             stuck.append((clock(now), sum(1 for v in traci.vehicle.getIDList()
                                           if traci.vehicle.getWaitingTime(v) > 180)))
@@ -185,6 +235,9 @@ def main():
                   adjustments=getattr(controller, "adjustments", None),
                   phase_switches=sum(s.switches for s in getattr(controller, "signals", {}).values()),
                   valid=collisions == 0 and teleports == 0,
+                  halted_by_minute={"columns": ["time"] + list(watch), "rows": trace},
+                  longest_queues_by_edge=hotspots,
+                  controller_status=controller.status() if hasattr(controller, "status") else None,
                   gridlock_at_end=stuck[-1][1] > 100 if stuck else None)
     tripinfo.unlink(missing_ok=True)
     print(f"{a.policy} seed {a.seed}: ramp {ramp}, stuck@end {stuck[-1][1] if stuck else '?'}, arrived {arrived}, "
