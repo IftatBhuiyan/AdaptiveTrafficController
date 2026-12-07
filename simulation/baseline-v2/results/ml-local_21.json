@@ -1,0 +1,2084 @@
+{
+ "policy": "ml-local",
+ "seed": 21,
+ "tuning": {},
+ "ramp_per_30min_4to6pm": [
+  251,
+  174,
+  214,
+  176
+ ],
+ "nysdot_053167": [
+  834,
+  810,
+  910,
+  837
+ ],
+ "stuck_over_3min": [
+  [
+   "4:00",
+   15
+  ],
+  [
+   "4:15",
+   1
+  ],
+  [
+   "4:30",
+   0
+  ],
+  [
+   "4:45",
+   0
+  ],
+  [
+   "5:00",
+   0
+  ],
+  [
+   "5:15",
+   0
+  ],
+  [
+   "5:30",
+   22
+  ],
+  [
+   "5:45",
+   59
+  ],
+  [
+   "6:00",
+   51
+  ],
+  [
+   "6:15",
+   9
+  ],
+  [
+   "6:30",
+   0
+  ]
+ ],
+ "arrived": 11575,
+ "not_yet_entered_at_6pm": 4319,
+ "collisions": 16,
+ "first_collision": "4:32",
+ "teleports": 0,
+ "vehicle_hours_in_system_4pm_on": 7576.5,
+ "finished_trips_after_4pm": 10141,
+ "mean_delay_finished_s": 293.6,
+ "controller_cpu_seconds": 43.5,
+ "mpc_decisions": 0,
+ "mpc_fallbacks": {},
+ "adjustments": null,
+ "phase_switches": 16710,
+ "valid": false,
+ "halted_by_minute": {
+  "columns": [
+   "time",
+   "short_links_A_D",
+   "off_ramp",
+   "28th_ave"
+  ],
+  "rows": [
+   [
+    "4:00",
+    10,
+    32,
+    4
+   ],
+   [
+    "4:01",
+    10,
+    14,
+    3
+   ],
+   [
+    "4:02",
+    7,
+    26,
+    1
+   ],
+   [
+    "4:03",
+    3,
+    27,
+    4
+   ],
+   [
+    "4:04",
+    9,
+    2,
+    5
+   ],
+   [
+    "4:05",
+    13,
+    10,
+    3
+   ],
+   [
+    "4:06",
+    7,
+    22,
+    9
+   ],
+   [
+    "4:07",
+    15,
+    7,
+    10
+   ],
+   [
+    "4:08",
+    9,
+    11,
+    13
+   ],
+   [
+    "4:09",
+    12,
+    15,
+    10
+   ],
+   [
+    "4:10",
+    12,
+    6,
+    1
+   ],
+   [
+    "4:11",
+    2,
+    22,
+    7
+   ],
+   [
+    "4:12",
+    6,
+    22,
+    2
+   ],
+   [
+    "4:13",
+    17,
+    9,
+    4
+   ],
+   [
+    "4:14",
+    10,
+    24,
+    5
+   ],
+   [
+    "4:15",
+    9,
+    24,
+    2
+   ],
+   [
+    "4:16",
+    11,
+    48,
+    3
+   ],
+   [
+    "4:17",
+    8,
+    19,
+    3
+   ],
+   [
+    "4:18",
+    11,
+    29,
+    8
+   ],
+   [
+    "4:19",
+    11,
+    28,
+    1
+   ],
+   [
+    "4:20",
+    18,
+    38,
+    4
+   ],
+   [
+    "4:21",
+    13,
+    43,
+    1
+   ],
+   [
+    "4:22",
+    12,
+    30,
+    3
+   ],
+   [
+    "4:23",
+    15,
+    18,
+    5
+   ],
+   [
+    "4:24",
+    9,
+    54,
+    1
+   ],
+   [
+    "4:25",
+    9,
+    23,
+    1
+   ],
+   [
+    "4:26",
+    16,
+    22,
+    3
+   ],
+   [
+    "4:27",
+    8,
+    24,
+    3
+   ],
+   [
+    "4:28",
+    11,
+    7,
+    3
+   ],
+   [
+    "4:29",
+    2,
+    30,
+    3
+   ],
+   [
+    "4:30",
+    14,
+    25,
+    2
+   ],
+   [
+    "4:31",
+    11,
+    16,
+    6
+   ],
+   [
+    "4:32",
+    7,
+    27,
+    1
+   ],
+   [
+    "4:33",
+    15,
+    1,
+    0
+   ],
+   [
+    "4:34",
+    6,
+    30,
+    4
+   ],
+   [
+    "4:35",
+    15,
+    35,
+    1
+   ],
+   [
+    "4:36",
+    12,
+    34,
+    1
+   ],
+   [
+    "4:37",
+    14,
+    42,
+    1
+   ],
+   [
+    "4:38",
+    16,
+    23,
+    4
+   ],
+   [
+    "4:39",
+    11,
+    9,
+    4
+   ],
+   [
+    "4:40",
+    12,
+    16,
+    9
+   ],
+   [
+    "4:41",
+    14,
+    10,
+    5
+   ],
+   [
+    "4:42",
+    16,
+    17,
+    1
+   ],
+   [
+    "4:43",
+    13,
+    50,
+    5
+   ],
+   [
+    "4:44",
+    6,
+    52,
+    1
+   ],
+   [
+    "4:45",
+    2,
+    24,
+    2
+   ],
+   [
+    "4:46",
+    9,
+    39,
+    0
+   ],
+   [
+    "4:47",
+    7,
+    28,
+    0
+   ],
+   [
+    "4:48",
+    10,
+    27,
+    3
+   ],
+   [
+    "4:49",
+    8,
+    27,
+    1
+   ],
+   [
+    "4:50",
+    9,
+    21,
+    0
+   ],
+   [
+    "4:51",
+    14,
+    46,
+    8
+   ],
+   [
+    "4:52",
+    4,
+    35,
+    1
+   ],
+   [
+    "4:53",
+    15,
+    22,
+    2
+   ],
+   [
+    "4:54",
+    14,
+    46,
+    1
+   ],
+   [
+    "4:55",
+    6,
+    41,
+    3
+   ],
+   [
+    "4:56",
+    9,
+    23,
+    2
+   ],
+   [
+    "4:57",
+    13,
+    28,
+    3
+   ],
+   [
+    "4:58",
+    7,
+    43,
+    1
+   ],
+   [
+    "4:59",
+    10,
+    52,
+    2
+   ],
+   [
+    "5:00",
+    5,
+    37,
+    2
+   ],
+   [
+    "5:01",
+    15,
+    6,
+    3
+   ],
+   [
+    "5:02",
+    18,
+    12,
+    3
+   ],
+   [
+    "5:03",
+    17,
+    52,
+    4
+   ],
+   [
+    "5:04",
+    4,
+    29,
+    1
+   ],
+   [
+    "5:05",
+    17,
+    13,
+    6
+   ],
+   [
+    "5:06",
+    9,
+    23,
+    5
+   ],
+   [
+    "5:07",
+    17,
+    46,
+    1
+   ],
+   [
+    "5:08",
+    9,
+    27,
+    1
+   ],
+   [
+    "5:09",
+    6,
+    42,
+    5
+   ],
+   [
+    "5:10",
+    8,
+    32,
+    3
+   ],
+   [
+    "5:11",
+    3,
+    32,
+    2
+   ],
+   [
+    "5:12",
+    15,
+    16,
+    1
+   ],
+   [
+    "5:13",
+    5,
+    10,
+    3
+   ],
+   [
+    "5:14",
+    10,
+    26,
+    3
+   ],
+   [
+    "5:15",
+    6,
+    6,
+    1
+   ],
+   [
+    "5:16",
+    12,
+    8,
+    4
+   ],
+   [
+    "5:17",
+    8,
+    24,
+    3
+   ],
+   [
+    "5:18",
+    5,
+    1,
+    3
+   ],
+   [
+    "5:19",
+    16,
+    26,
+    2
+   ],
+   [
+    "5:20",
+    10,
+    53,
+    3
+   ],
+   [
+    "5:21",
+    15,
+    30,
+    5
+   ],
+   [
+    "5:22",
+    10,
+    35,
+    2
+   ],
+   [
+    "5:23",
+    17,
+    18,
+    1
+   ],
+   [
+    "5:24",
+    13,
+    30,
+    7
+   ],
+   [
+    "5:25",
+    13,
+    12,
+    11
+   ],
+   [
+    "5:26",
+    18,
+    18,
+    3
+   ],
+   [
+    "5:27",
+    9,
+    34,
+    4
+   ],
+   [
+    "5:28",
+    10,
+    22,
+    5
+   ],
+   [
+    "5:29",
+    10,
+    2,
+    8
+   ],
+   [
+    "5:30",
+    10,
+    9,
+    10
+   ],
+   [
+    "5:31",
+    6,
+    28,
+    15
+   ],
+   [
+    "5:32",
+    5,
+    33,
+    25
+   ],
+   [
+    "5:33",
+    13,
+    32,
+    18
+   ],
+   [
+    "5:34",
+    5,
+    38,
+    24
+   ],
+   [
+    "5:35",
+    9,
+    26,
+    14
+   ],
+   [
+    "5:36",
+    11,
+    34,
+    18
+   ],
+   [
+    "5:37",
+    15,
+    35,
+    10
+   ],
+   [
+    "5:38",
+    8,
+    38,
+    19
+   ],
+   [
+    "5:39",
+    11,
+    25,
+    20
+   ],
+   [
+    "5:40",
+    7,
+    14,
+    9
+   ],
+   [
+    "5:41",
+    10,
+    37,
+    13
+   ],
+   [
+    "5:42",
+    16,
+    13,
+    9
+   ],
+   [
+    "5:43",
+    11,
+    30,
+    14
+   ],
+   [
+    "5:44",
+    7,
+    50,
+    18
+   ],
+   [
+    "5:45",
+    15,
+    23,
+    21
+   ],
+   [
+    "5:46",
+    13,
+    36,
+    29
+   ],
+   [
+    "5:47",
+    13,
+    42,
+    32
+   ],
+   [
+    "5:48",
+    14,
+    28,
+    36
+   ],
+   [
+    "5:49",
+    6,
+    58,
+    28
+   ],
+   [
+    "5:50",
+    6,
+    52,
+    48
+   ],
+   [
+    "5:51",
+    4,
+    29,
+    50
+   ],
+   [
+    "5:52",
+    10,
+    34,
+    52
+   ],
+   [
+    "5:53",
+    10,
+    12,
+    59
+   ],
+   [
+    "5:54",
+    13,
+    16,
+    65
+   ],
+   [
+    "5:55",
+    19,
+    40,
+    73
+   ],
+   [
+    "5:56",
+    7,
+    2,
+    82
+   ],
+   [
+    "5:57",
+    15,
+    15,
+    85
+   ],
+   [
+    "5:58",
+    12,
+    39,
+    93
+   ],
+   [
+    "5:59",
+    12,
+    13,
+    91
+   ],
+   [
+    "6:00",
+    14,
+    35,
+    84
+   ],
+   [
+    "6:01",
+    14,
+    27,
+    94
+   ],
+   [
+    "6:02",
+    9,
+    22,
+    82
+   ],
+   [
+    "6:03",
+    10,
+    10,
+    88
+   ],
+   [
+    "6:04",
+    7,
+    29,
+    87
+   ],
+   [
+    "6:05",
+    14,
+    23,
+    87
+   ],
+   [
+    "6:06",
+    9,
+    3,
+    87
+   ],
+   [
+    "6:07",
+    5,
+    23,
+    67
+   ],
+   [
+    "6:08",
+    8,
+    4,
+    51
+   ],
+   [
+    "6:09",
+    10,
+    8,
+    59
+   ],
+   [
+    "6:10",
+    16,
+    44,
+    47
+   ],
+   [
+    "6:11",
+    14,
+    7,
+    33
+   ],
+   [
+    "6:12",
+    12,
+    18,
+    29
+   ],
+   [
+    "6:13",
+    9,
+    13,
+    32
+   ],
+   [
+    "6:14",
+    6,
+    7,
+    18
+   ],
+   [
+    "6:15",
+    10,
+    22,
+    31
+   ],
+   [
+    "6:16",
+    9,
+    40,
+    31
+   ],
+   [
+    "6:17",
+    2,
+    14,
+    32
+   ],
+   [
+    "6:18",
+    17,
+    11,
+    26
+   ],
+   [
+    "6:19",
+    6,
+    25,
+    20
+   ],
+   [
+    "6:20",
+    6,
+    22,
+    24
+   ],
+   [
+    "6:21",
+    4,
+    17,
+    24
+   ],
+   [
+    "6:22",
+    5,
+    1,
+    24
+   ],
+   [
+    "6:23",
+    3,
+    37,
+    13
+   ],
+   [
+    "6:24",
+    8,
+    0,
+    11
+   ],
+   [
+    "6:25",
+    4,
+    5,
+    9
+   ],
+   [
+    "6:26",
+    2,
+    0,
+    0
+   ],
+   [
+    "6:27",
+    1,
+    12,
+    0
+   ],
+   [
+    "6:28",
+    0,
+    13,
+    0
+   ],
+   [
+    "6:29",
+    1,
+    42,
+    0
+   ],
+   [
+    "6:30",
+    1,
+    26,
+    0
+   ]
+  ]
+ },
+ "longest_queues_by_edge": [
+  [
+   "4:00",
+   [
+    [
+     "-68537821#0",
+     26
+    ],
+    [
+     "959678463",
+     15
+    ],
+    [
+     "374435095#6",
+     15
+    ],
+    [
+     "683926428#0",
+     12
+    ],
+    [
+     "722441539#0",
+     8
+    ],
+    [
+     "25346083",
+     7
+    ],
+    [
+     "903600410#0",
+     6
+    ],
+    [
+     "683926426",
+     6
+    ]
+   ]
+  ],
+  [
+   "4:15",
+   [
+    [
+     "-68537821#0",
+     25
+    ],
+    [
+     "374435095#6",
+     19
+    ],
+    [
+     "959678463",
+     13
+    ],
+    [
+     "903600410#4",
+     11
+    ],
+    [
+     "374435095#3",
+     11
+    ],
+    [
+     "683926428#0",
+     10
+    ],
+    [
+     "25346083",
+     8
+    ],
+    [
+     "497263582#0",
+     7
+    ]
+   ]
+  ],
+  [
+   "4:30",
+   [
+    [
+     "-68537821#0",
+     26
+    ],
+    [
+     "374435095#6",
+     20
+    ],
+    [
+     "959678463",
+     14
+    ],
+    [
+     "374435095#3",
+     13
+    ],
+    [
+     "683926428#0",
+     11
+    ],
+    [
+     "903600410#4",
+     10
+    ],
+    [
+     "722441539#0",
+     8
+    ],
+    [
+     "-516694363#1",
+     7
+    ]
+   ]
+  ],
+  [
+   "4:45",
+   [
+    [
+     "25346083",
+     39
+    ],
+    [
+     "-68537821#0",
+     26
+    ],
+    [
+     "375324638",
+     19
+    ],
+    [
+     "374435095#6",
+     17
+    ],
+    [
+     "683926428#0",
+     13
+    ],
+    [
+     "959678463",
+     11
+    ],
+    [
+     "374435095#3",
+     10
+    ],
+    [
+     "954569521#0",
+     9
+    ]
+   ]
+  ],
+  [
+   "5:00",
+   [
+    [
+     "25346083",
+     56
+    ],
+    [
+     "374435095#6",
+     27
+    ],
+    [
+     "5706905",
+     17
+    ],
+    [
+     "903600410#4",
+     14
+    ],
+    [
+     "959678463",
+     10
+    ],
+    [
+     "560353398#0",
+     10
+    ],
+    [
+     "683926428#0",
+     9
+    ],
+    [
+     "722441539#0",
+     8
+    ]
+   ]
+  ],
+  [
+   "5:15",
+   [
+    [
+     "903600410#4",
+     30
+    ],
+    [
+     "-68537821#0",
+     26
+    ],
+    [
+     "375324638",
+     19
+    ],
+    [
+     "374435095#3",
+     17
+    ],
+    [
+     "25346083",
+     14
+    ],
+    [
+     "722441539#0",
+     8
+    ],
+    [
+     "560353398#0",
+     8
+    ],
+    [
+     "374435095#6",
+     8
+    ]
+   ]
+  ],
+  [
+   "5:30",
+   [
+    [
+     "-68537821#0",
+     26
+    ],
+    [
+     "374435095#3",
+     17
+    ],
+    [
+     "-516694363#1",
+     9
+    ],
+    [
+     "-954569523#1",
+     8
+    ],
+    [
+     "497263582#0",
+     7
+    ],
+    [
+     "375324638",
+     7
+    ],
+    [
+     "959678463",
+     6
+    ],
+    [
+     "905190096#2",
+     6
+    ]
+   ]
+  ],
+  [
+   "5:45",
+   [
+    [
+     "25346083",
+     56
+    ],
+    [
+     "374435095#0",
+     31
+    ],
+    [
+     "374435095#6",
+     27
+    ],
+    [
+     "-68537821#0",
+     25
+    ],
+    [
+     "374435095#3",
+     21
+    ],
+    [
+     "5706905",
+     18
+    ],
+    [
+     "375324638",
+     13
+    ],
+    [
+     "903600410#4",
+     9
+    ]
+   ]
+  ],
+  [
+   "6:00",
+   [
+    [
+     "905190092#1",
+     23
+    ],
+    [
+     "375324638",
+     20
+    ],
+    [
+     "5706905",
+     17
+    ],
+    [
+     "905190094#1",
+     13
+    ],
+    [
+     "374435095#6",
+     13
+    ],
+    [
+     "959678463",
+     10
+    ],
+    [
+     "374435095#0",
+     9
+    ],
+    [
+     "722441539#0",
+     8
+    ]
+   ]
+  ],
+  [
+   "6:15",
+   [
+    [
+     "374435095#6",
+     28
+    ],
+    [
+     "-68537821#0",
+     26
+    ],
+    [
+     "374435095#3",
+     24
+    ],
+    [
+     "375324638",
+     19
+    ],
+    [
+     "683926428#0",
+     13
+    ],
+    [
+     "-516694363#1",
+     9
+    ],
+    [
+     "722441539#0",
+     8
+    ],
+    [
+     "5706905",
+     8
+    ]
+   ]
+  ],
+  [
+   "6:30",
+   [
+    [
+     "374435095#3",
+     26
+    ],
+    [
+     "-68537821#0",
+     25
+    ],
+    [
+     "959678463",
+     24
+    ],
+    [
+     "903600410#4",
+     18
+    ],
+    [
+     "374435095#0",
+     16
+    ],
+    [
+     "560353398#0",
+     10
+    ],
+    [
+     "25346083",
+     9
+    ],
+    [
+     "374435095#6",
+     8
+    ]
+   ]
+  ]
+ ],
+ "controller_status": {
+  "mode": "ml",
+  "signal_count": 36,
+  "horizon": 80.0,
+  "decisions": 16710,
+  "neighbour_messages": 0,
+  "shared_supply_reservations": 0,
+  "merge_discharge_vehicles_per_hour": 898.5,
+  "blocked_receivers": 0,
+  "decision_ms": 7.38,
+  "forecast_mae_vehicles": 0.4,
+  "signals": {
+   "42841803": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.13) over keeping (-0.15)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.15,
+     0.13
+    ],
+    "switches": 421,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 261
+   },
+   "astoria_33rd": {
+    "phase": 1,
+    "stage": "all_red",
+    "target": 2,
+    "reason": "Learned value prefers phase 3 (-2.93) over keeping (-6.02)",
+    "predicted_service": 0.0,
+    "scores": [
+     6.02,
+     2.93
+    ],
+    "switches": 440,
+    "queued_vehicles": 16,
+    "expected_arrivals": 3.7,
+    "oldest_observed_wait_seconds": 110.0,
+    "mean_observed_wait_seconds": 63.1,
+    "tracked_waiting_vehicles": 16,
+    "observed_departures": 3718
+   },
+   "cluster_13399317574_13399317576_13399317577_279603573_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (1.84) over keeping (-4.54)",
+    "predicted_service": 0.0,
+    "scores": [
+     4.54,
+     -1.84
+    ],
+    "switches": 471,
+    "queued_vehicles": 6,
+    "expected_arrivals": 5.7,
+    "oldest_observed_wait_seconds": 95.0,
+    "mean_observed_wait_seconds": 45.0,
+    "tracked_waiting_vehicles": 9,
+    "observed_departures": 3624
+   },
+   "cluster_1398606012_3778245588_42800613_6453007741_#1more": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value: keeping this green is best (-3.28)",
+    "predicted_service": 0.0,
+    "scores": [
+     3.28,
+     5.1
+    ],
+    "switches": 431,
+    "queued_vehicles": 11,
+    "expected_arrivals": 0.2,
+    "oldest_observed_wait_seconds": 105.0,
+    "mean_observed_wait_seconds": 58.6,
+    "tracked_waiting_vehicles": 11,
+    "observed_departures": 1601
+   },
+   "cluster_3570250001_3570250005_3570250006_42832999": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.37) over keeping (-0.52)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.52,
+     0.37
+    ],
+    "switches": 525,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 443
+   },
+   "cluster_3570250010_3570250012_3570250014_3570250015_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value: keeping this green is best (-0.37)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.37,
+     0.47
+    ],
+    "switches": 492,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 537
+   },
+   "cluster_3570250019_3570250022_3570250024_3570250026_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value: keeping this green is best (-0.47)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.47,
+     0.71
+    ],
+    "switches": 436,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 662
+   },
+   "cluster_3570250027_3570250028_3570250029_3570250030_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value: keeping this green is best (-0.46)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.46,
+     0.65
+    ],
+    "switches": 460,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 829
+   },
+   "cluster_3570250031_3570250032_3570250033_3570250034_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value: keeping this green is best (-0.28)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.28,
+     0.39
+    ],
+    "switches": 496,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 993
+   },
+   "cluster_3570250035_3570250036_3570250037_3570250038_#1more": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.57) over keeping (-0.73)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.73,
+     0.57
+    ],
+    "switches": 473,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 1195
+   },
+   "cluster_3570250039_3570250040_3570250041_3570250042_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (-0.32) over keeping (-0.36)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.36,
+     0.32
+    ],
+    "switches": 518,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 1142
+   },
+   "cluster_3778263938_42866632_6406731037_7841135103": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.20) over keeping (-0.26)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.26,
+     0.2
+    ],
+    "switches": 499,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 243
+   },
+   "cluster_42796436_8612091312": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value: keeping this green is best (2.15)",
+    "predicted_service": 0.0,
+    "scores": [
+     -2.15,
+     -0.36
+    ],
+    "switches": 491,
+    "queued_vehicles": 18,
+    "expected_arrivals": 0.1,
+    "oldest_observed_wait_seconds": 190.0,
+    "mean_observed_wait_seconds": 88.3,
+    "tracked_waiting_vehicles": 18,
+    "observed_departures": 1888
+   },
+   "cluster_42802627_4535961903_7714984332_7787345582_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (-3.34) over keeping (-3.87)",
+    "predicted_service": 0.0,
+    "scores": [
+     3.87,
+     3.34
+    ],
+    "switches": 474,
+    "queued_vehicles": 12,
+    "expected_arrivals": 4.2,
+    "oldest_observed_wait_seconds": 490.0,
+    "mean_observed_wait_seconds": 253.1,
+    "tracked_waiting_vehicles": 27,
+    "observed_departures": 705
+   },
+   "cluster_42818209_6450635178_7784017492_7784017598_#1more": {
+    "phase": 1,
+    "stage": "all_red",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (-0.79) over keeping (-0.93)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.93,
+     0.79
+    ],
+    "switches": 608,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 724
+   },
+   "cluster_42818218_9776116426_9776116432_9776116443_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (-0.20) over keeping (-0.20)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.2,
+     0.2
+    ],
+    "switches": 382,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 370
+   },
+   "cluster_42818222_7659293844_7841135133_9776116423_#1more": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.32) over keeping (-0.48)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.48,
+     0.32
+    ],
+    "switches": 545,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 445
+   },
+   "cluster_42832974_4971244239_4971244240_6406731792": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.78) over keeping (-1.02)",
+    "predicted_service": 0.0,
+    "scores": [
+     1.02,
+     0.78
+    ],
+    "switches": 477,
+    "queued_vehicles": 4,
+    "expected_arrivals": 0.1,
+    "oldest_observed_wait_seconds": 65.0,
+    "mean_observed_wait_seconds": 61.2,
+    "tracked_waiting_vehicles": 4,
+    "observed_departures": 944
+   },
+   "cluster_42833276_7714984328": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (0.63) over keeping (-0.10)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.1,
+     -0.63
+    ],
+    "switches": 509,
+    "queued_vehicles": 2,
+    "expected_arrivals": 0.1,
+    "oldest_observed_wait_seconds": 10.0,
+    "mean_observed_wait_seconds": 7.5,
+    "tracked_waiting_vehicles": 2,
+    "observed_departures": 698
+   },
+   "cluster_42833306_6453002246_6453002247_6453002248": {
+    "phase": 1,
+    "stage": "all_red",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (-0.25) over keeping (-0.32)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.32,
+     0.25
+    ],
+    "switches": 480,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 1166
+   },
+   "cluster_42841795_9776150531_9776150533_9776150535_#1more": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.42) over keeping (-0.48)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.48,
+     0.42
+    ],
+    "switches": 375,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 262
+   },
+   "cluster_42842479_4925175867_4925175868_4925175869": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.60) over keeping (-0.66)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.66,
+     0.6
+    ],
+    "switches": 437,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 438
+   },
+   "cluster_42849673_6450658436_7784004984_7784017535_#1more": {
+    "phase": 0,
+    "stage": "green",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (-0.59) over keeping (-0.92)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.92,
+     0.59
+    ],
+    "switches": 572,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 582
+   },
+   "cluster_42866647_6406731040_6406731043_6406731443": {
+    "phase": 2,
+    "stage": "green",
+    "target": 2,
+    "reason": "Learned value prefers phase 3 (-1.32) over keeping (-1.33)",
+    "predicted_service": 0.0,
+    "scores": [
+     1.33,
+     1.32
+    ],
+    "switches": 314,
+    "queued_vehicles": 0,
+    "expected_arrivals": 1.1,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 933
+   },
+   "cluster_42872042_6452994996_6452994999_6452995000": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.89) over keeping (-1.27)",
+    "predicted_service": 0.0,
+    "scores": [
+     1.27,
+     0.89
+    ],
+    "switches": 365,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.1,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 455
+   },
+   "cluster_42877851_9242368806_9242368807_9242368809_#1more": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.26) over keeping (-0.40)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.4,
+     0.26
+    ],
+    "switches": 447,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 421
+   },
+   "cluster_42877856_9236643611_9236657434_9236657435_#1more": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.79) over keeping (-0.82)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.82,
+     0.79
+    ],
+    "switches": 587,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.1,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 614
+   },
+   "cluster_42888656_6406731390_6406731393_6406731437": {
+    "phase": 2,
+    "stage": "green",
+    "target": 2,
+    "reason": "Learned value: keeping this green is best (-0.66)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.66,
+     1.21
+    ],
+    "switches": 380,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 936
+   },
+   "cluster_42905185_6406731053_7732086305": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.00) over keeping (-0.15)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.15,
+     0.0
+    ],
+    "switches": 471,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 172
+   },
+   "cluster_42910587_4927558981_4927558982_597443952_#1more": {
+    "phase": 2,
+    "stage": "green",
+    "target": 2,
+    "reason": "Learned value: keeping this green is best (-0.50)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.5,
+     0.97
+    ],
+    "switches": 476,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.1,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 1032
+   },
+   "cluster_42912771_4927558979_4927558980_6406731431": {
+    "phase": 0,
+    "stage": "all_red",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.43) over keeping (-0.74)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.74,
+     0.43
+    ],
+    "switches": 469,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.1,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 1030
+   },
+   "cluster_5104280319_7784017526_7784017558_astoria_31st_north": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value: keeping this green is best (-3.85)",
+    "predicted_service": 0.0,
+    "scores": [
+     3.85,
+     6.67
+    ],
+    "switches": 509,
+    "queued_vehicles": 0,
+    "expected_arrivals": 6.6,
+    "oldest_observed_wait_seconds": 95.0,
+    "mean_observed_wait_seconds": 40.8,
+    "tracked_waiting_vehicles": 6,
+    "observed_departures": 2198
+   },
+   "cluster_6406731008_cluster_597443933_6406731387_6406731396_6406731415": {
+    "phase": 1,
+    "stage": "all_red",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (-0.28) over keeping (-0.46)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.46,
+     0.28
+    ],
+    "switches": 404,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 393
+   },
+   "cluster_6406731015_6406731054_7732086315_8427721092": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value: keeping this green is best (-7.33)",
+    "predicted_service": 0.0,
+    "scores": [
+     7.33,
+     10.0
+    ],
+    "switches": 367,
+    "queued_vehicles": 24,
+    "expected_arrivals": 1.9,
+    "oldest_observed_wait_seconds": 90.0,
+    "mean_observed_wait_seconds": 67.3,
+    "tracked_waiting_vehicles": 37,
+    "observed_departures": 1431
+   },
+   "cluster_6406731473_astoria_31st_south": {
+    "phase": 1,
+    "stage": "all_red",
+    "target": 0,
+    "reason": "Learned value prefers phase 1 (1.56) over keeping (1.27)",
+    "predicted_service": 0.0,
+    "scores": [
+     -1.27,
+     -1.56
+    ],
+    "switches": 508,
+    "queued_vehicles": 25,
+    "expected_arrivals": 1.2,
+    "oldest_observed_wait_seconds": 120.0,
+    "mean_observed_wait_seconds": 89.6,
+    "tracked_waiting_vehicles": 25,
+    "observed_departures": 2030
+   },
+   "cluster_9242368760_cluster_42877849_9242368762_9242368764_9242368766": {
+    "phase": 1,
+    "stage": "green",
+    "target": 1,
+    "reason": "Learned value prefers phase 2 (-0.56) over keeping (-0.58)",
+    "predicted_service": 0.0,
+    "scores": [
+     0.58,
+     0.56
+    ],
+    "switches": 401,
+    "queued_vehicles": 0,
+    "expected_arrivals": 0.0,
+    "oldest_observed_wait_seconds": 0,
+    "mean_observed_wait_seconds": 0.0,
+    "tracked_waiting_vehicles": 0,
+    "observed_departures": 403
+   }
+  },
+  "controller": "neighborhood_ml",
+  "control_evaluations": 71280,
+  "phase_switches": 16710,
+  "oldest_observed_wait_seconds": 490.0,
+  "observed_lanes": 388,
+  "shared_signal_states": 117,
+  "native_early_clearances": 0,
+  "joint_signal_groups": {},
+  "yielding_relief_phases": 34,
+  "stop_controlled_junctions": 14,
+  "policy": "ml",
+  "action_space": "advance",
+  "model_variant": "local",
+  "model_id": "d9217e2cd134",
+  "model_ms": 0.143,
+  "model_decisions": 36666,
+  "forced_by_service_rules": 1075,
+  "random_actions": 0,
+  "sensing": "Own approaches (to the previous signal, at most 250 m) and own signal state."
+ },
+ "gridlock_at_end": false
+}

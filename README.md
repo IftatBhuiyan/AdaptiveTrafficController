@@ -4,6 +4,8 @@ Our traffic simulation for the Astoria Boulevard / I-278 area.
 
 It runs SUMO in the background and shows the cars, roads, and traffic lights in your browser. You can watch the simulation and edit the scenario.
 
+The next controller version adds experimental network MPC and seeded driver/route variation. See [the model, constraints, forecasting experiment, and verification limits](simulation/MPC.md). MPC needs the optional Python 3.12+ NumPy dependency in `requirements-mpc.txt`.
+
 ## 1. First-time setup
 
 You need:
@@ -63,7 +65,8 @@ The next time you want to use it, just start it again. You do not need to clone 
 - **Speed:** choose how quickly simulation time passes.
 - **Restart:** start the simulation over.
 - **4 pm / 5 pm:** run a 15-minute warm-up before the selected time, so you see an already-loaded network. Each selection is an independent scenario, not a continuation of the earlier run. Warm-up may take a minute or more.
-- **Signal controller:** intelligent coordinator is selected by default; you can also choose the previous coordinated adaptive controller, local capacity-aware, or fixed time. Changing it restarts the same traffic scenario with a common fixed-control warm-up.
+- **Signal controller:** intelligent coordinator is selected by default; you can also choose experimental Network MPC, the previous coordinated adaptive controller, local capacity-aware, or fixed time. Network MPC needs the optional numeric dependency described below. Changing it restarts the same traffic scenario with a common fixed-control warm-up.
+- **Driver behavior:** seeded variation is the browser default. It varies legal route choices, desired speeds, acceleration/gaps, cooperation, and small lateral alignment preferences. The original driver preset remains available. The seed is repeatable for matched comparisons; the distributions are assumptions, not calibrated Astoria behavior.
 - **Traffic scenario:** choose count-based baseline, constrained merge, low cooperation, a demand surge, or a temporary receiving-lane blockage. The last four are labeled assumptions, not measured ground truth.
 - **Drag the map:** move around.
 - **Scroll or use + / −:** zoom in or out.
@@ -85,6 +88,20 @@ The current network selects **37 signals** around the three interchange junction
 The previous coordinated adaptive, local, and fixed browser modes share protected simulation actions. The intelligent coordinator instead retains imported priority/yielding greens and uses its own joint-signal programme. Both controller families preserve yellow intervals and at least two seconds of all-red. Moving conflicting vehicles can extend clearance by up to three seconds; links conflicting with an occupied connector stay red while other links can open. Adaptive control has an eight-second minimum green, a 50-second maximum-green policy when another movement is serviceable, and an aging rule for waiting approaches. It also tries another legal connector when a ready car fails to depart as predicted. Tiny roads and cars waiting on their preceding connectors remain observable.
 
 The controller reads **present observations and history**, not hidden vehicle routes or future scheduled departures. The evaluator alone reads the demand roster to count vehicles still waiting outside the network. These are ideal simulated observations, not deployed roadside sensors. This is a research prototype: controller phase programmes change the imported fixed cycle, drawn crossings can add SUMO-generated pedestrian phases, and real signal plans, pedestrian timing, and driver behaviour still need field calibration.
+
+### Learned controller on baseline-v2
+
+A small learned signal controller, trained on the baseline-v2 network and
+demand, compares a local-only view with a few-block neighbourhood view using the
+same model. Run it in the browser with:
+
+```sh
+python3 run.py --scenario baseline-v2
+```
+
+Method, training commands and held-out results (including where it does worse,
+such as off-ramp throughput) are in
+[simulation/neighborhood-ml/README.md](simulation/neighborhood-ml/README.md).
 
 ## 5. Edit roads, lights, and traffic
 
@@ -203,11 +220,11 @@ completions, with system time no more than 105% of reference. This is a declared
 benchmark score, not an accuracy percentage or a probability of safe operation.
 Development cases and held-out cases must be reported separately.
 
-Known reporting gap: the evaluator also records strategic lane-change deadlocks
-in `lane_change_deadlocks` and sets the run's `valid` flag to false. The current
-scorer does not consult those fields, and the evaluator's final failure exit only
-checks collisions, teleports, and conservation. Inspect deadlock flags separately;
-a nonzero score or a successful process exit does not establish a valid run.
+The scorer and evaluator share one validity check. Strategic lane-change deadlocks,
+collisions, teleports/removals, incomplete observation windows, changed source or
+generated inputs, and failed vehicle accounting invalidate a run. Invalid candidates
+or fixed references score zero and cause a failing CLI exit. Historical receipts
+without current validity instrumentation remain historical evidence.
 
 Two evaluation protocols answer different questions. The default
 `--initialization fixed` gives every policy 15 minutes of fixed-control traffic,
