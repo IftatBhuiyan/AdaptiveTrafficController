@@ -132,6 +132,8 @@ def main():
     p.add_argument("--end", type=float, default=END)
     p.add_argument("--json")
     p.add_argument("--collision-output", help="write SUMO's collision list (where and when) to this file")
+    p.add_argument("--scale", type=float, default=1.0,
+                   help="multiply all traffic demand (stress test); 1.0 = the normal demand")
     a = p.parse_args()
     _, sumo = configure()
     import traci
@@ -150,6 +152,8 @@ def main():
         cmd += ["--additional-files", a.signals]
     if a.collision_output:
         cmd += ["--collision-output", a.collision_output]
+    if a.scale != 1.0:
+        cmd += ["--scale", str(a.scale)]
     traci.start(cmd)
     controller = make_controller(traci, a.policy, network)
     policy_mode = {"int-fixed": "fixed", "int-local": "local", "int-coordinated": "coordinated", "anchored-plan": "fixed", "group60": "group", "ml-local": "ml", "ml-neighborhood": "ml"}.get(a.policy, a.policy)
